@@ -23,6 +23,7 @@ from llm import (
     OPENAI_MODELS,
     ANTHROPIC_MODELS,
     GEMINI_MODELS,
+    CUSTOM_MODELS,
 )
 from models import (
     stream_claude_response,
@@ -389,7 +390,8 @@ class ModelSelectionStage:
         elif anthropic_api_key:
             models = [claude_model, Llm.CLAUDE_3_5_SONNET_2024_06_20]
         elif openai_api_key:
-            models = [Llm.GPT_4_1_2025_04_14, Llm.GPT_4O_2024_11_20]
+            # models = [Llm.GPT_4_1_2025_04_14, Llm.GPT_4O_2024_11_20]
+            models = [Llm.GEMINI_2_5_PRO, Llm.GEMINI_2_5_FLASH]
         else:
             raise Exception("No OpenAI or Anthropic key")
 
@@ -593,7 +595,7 @@ class ParallelGenerationStage:
         tasks: List[Coroutine[Any, Any, Completion]] = []
 
         for index, model in enumerate(variant_models):
-            if model in OPENAI_MODELS:
+            if model in CUSTOM_MODELS or model in OPENAI_MODELS:
                 if self.openai_api_key is None:
                     raise Exception("OpenAI API key is missing.")
 
